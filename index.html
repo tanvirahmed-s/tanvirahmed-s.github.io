@@ -356,9 +356,10 @@ section:not(.hero) { padding-block: clamp(2rem, 6vw, 3.5rem); }
 .mbar a, .mbar button { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 .9rem; font: inherit; font-weight: 700; color: #ffffff; background: none; border: 2px solid #ffffff; text-decoration: none; cursor: pointer; }
 .mbar a:hover, .mbar button:hover { background: #ffffff; color: var(--ink); }
 .mbox iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000000; }
-.tile[data-v] { order: 2; flex-basis: 52%; max-width: 15rem; padding: .6rem; background: var(--mist); border: 1px solid var(--line); }
-.tile[data-v] .thumb { aspect-ratio: 9 / 16; border: 0; }
-.tile[data-v] h3 { font-size: 1.1rem; }
+.tile[data-v] { order: 2; flex-basis: 52%; max-width: 15rem; }
+.tile[data-v] .thumb { aspect-ratio: 9 / 16; }
+.vf { position: absolute; top: 0; bottom: 0; left: 50%; aspect-ratio: 9 / 16; transform: translateX(-50%); overflow: hidden; }
+.vf img { inset: 0 auto auto 50%; width: auto; height: 100%; max-width: none; object-fit: fill; transform: translateX(-50%); }
 .swipe { align-items: start; }
 .mbox.v { width: min(100%, 44vh); }
 .mbox.v iframe { aspect-ratio: 9 / 16; }
@@ -420,7 +421,7 @@ section:not(.hero) { padding-block: clamp(2rem, 6vw, 3.5rem); }
       <p class="lead">Tap a video to watch it here.</p>
       <div class="tiles swipe">
         <a class="tile" href="https://youtube.com/shorts/OPTXQ10zrgQ" data-yt="OPTXQ10zrgQ" data-v="1">
-          <div class="thumb"><img src="https://i.ytimg.com/vi/OPTXQ10zrgQ/sddefault.jpg" alt="" loading="lazy" onerror="this.onerror=function(){this.remove()};this.src='https://i.ytimg.com/vi/OPTXQ10zrgQ/hqdefault.jpg'"></div>
+          <div class="thumb"><span class="vf"><img src="https://i.ytimg.com/vi/OPTXQ10zrgQ/sddefault.jpg" alt="" loading="lazy" onerror="this.onerror=function(){this.remove()};this.src='https://i.ytimg.com/vi/OPTXQ10zrgQ/hqdefault.jpg'"></span></div>
           <h3>Motion Graphics With Story Telling</h3>
         </a>
         <a class="tile" href="https://youtu.be/-00g--wp5ws" data-yt="-00g--wp5ws">
