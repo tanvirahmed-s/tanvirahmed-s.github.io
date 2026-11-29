@@ -8,7 +8,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Layout: sticky name bar, then one column of sections split by hairlines. Services in a grid with navy top rules, experience as a dated list, projects as video tiles. White page, navy and black type, dark blue for every highlight. */
 :root {
@@ -19,8 +19,8 @@
   --mist: #eef3fc;
   --line: #c9d5ea;
   --muted: #3f4d6b;
-  --font-display: 'Bricolage Grotesque', 'DM Sans', system-ui, sans-serif;
-  --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
   color-scheme: light;
 }
 
@@ -132,7 +132,7 @@ h1 {
   font-weight: 800;
   font-size: clamp(3.25rem, 14vw, 7rem);
   line-height: .92;
-  letter-spacing: -.03em;
+  letter-spacing: -.035em;
   margin: 0 0 1.25rem;
 }
 .role {
@@ -370,7 +370,8 @@ section:not(.hero) { padding-block: clamp(2rem, 6vw, 3.5rem); }
 .thumb::before { content: ""; position: absolute; z-index: 2; left: 50%; top: 50%; border-style: solid; border-width: .6rem 0 .6rem 1rem; border-color: transparent transparent transparent var(--blue); transform: translate(-30%, -50%); transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
 .tile:hover .thumb::before { transform: translate(-30%, -50%) scale(1.2); }
 @media (min-width: 900px) {
-  .tile[data-v] { grid-column: 3; grid-row: 1 / span 2; order: 0; max-width: none; }
+  .tile[data-v] { grid-column: 3; grid-row: 1 / span 2; order: 0; max-width: none; align-self: stretch; display: flex; flex-direction: column; }
+  .tile[data-v] .thumb { aspect-ratio: auto; flex: 1; min-height: 20rem; }
 }
 /* Transitions always on (removed the reduced-motion override that was switching every animation off). */
 </style>
