@@ -331,6 +331,28 @@ body { -webkit-font-smoothing: antialiased; }
 .reveal { transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
 .pre { opacity: .55; transform: translateY(18px); }
 
+/* Compact layout: tighter sections, swipe rows on phones, grids on desktop. */
+section:not(.hero) { padding-block: clamp(2rem, 6vw, 3.5rem); }
+.lead { margin-bottom: 1.25rem; }
+.swipe { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0; padding: .5rem 0 .25rem; list-style: none; }
+.swipe::-webkit-scrollbar { display: none; }
+.swipe > * { flex: 0 0 74%; max-width: 17rem; scroll-snap-align: start; }
+.tile h3 { font-size: 1rem; margin: 0; }
+.jcard { position: relative; padding: 1.1rem .95rem .95rem; background: var(--mist); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+.jcard::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--blue); transform-origin: left; transition: transform .9s cubic-bezier(.2, .7, .2, 1); transition-delay: inherit; }
+.jcard.pre::before { transform: scaleX(0); }
+.jcard h3 { font-size: 1rem; margin: 0 0 .2rem; }
+.jcard .when { margin: 0 0 .25rem; font-size: .85rem; }
+.jcard .what { margin: 0; font-size: .9rem; color: var(--muted); }
+.jcard.edu { background: var(--blue); color: #ffffff; }
+.jcard.edu::before { background: var(--ink); }
+.jcard.edu .when, .jcard.edu .what { color: #dbe6fa; }
+@media (min-width: 900px) {
+  .tiles { display: grid; grid-template-columns: repeat(5, 1fr); overflow: visible; }
+  .jt { display: grid; grid-template-columns: repeat(3, 1fr); overflow: visible; }
+  .swipe > * { max-width: none; }
+}
+
 /* Transitions always on (removed the reduced-motion override that was switching every animation off). */
 </style>
 
@@ -338,9 +360,8 @@ body { -webkit-font-smoothing: antialiased; }
   <div class="wrap top-row">
     <a class="mark" href="#top" aria-label="Tanvir Ahmed, back to top">TA</a>
     <nav aria-label="Sections">
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
+      <a href="#journey">Journey</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -362,88 +383,14 @@ body { -webkit-font-smoothing: antialiased; }
       <aside class="hero-side" aria-label="Services">
         <p class="side-label">What I do</p>
         <ul>
-          <li><a href="#about">Advertise Making</a></li>
-          <li><a href="#about">Video Editing</a></li>
-          <li><a href="#about">Customer Relationships Management</a></li>
-          <li><a href="#about">Virtual Assistant / Office Assistant</a></li>
-          <li><a href="#about">Social Media Marketing</a></li>
-          <li><a href="#about">Performance Marketing</a></li>
+          <li><a href="#projects">Advertise Making</a></li>
+          <li><a href="#projects">Video Editing</a></li>
+          <li><a href="#projects">Customer Relationships Management</a></li>
+          <li><a href="#projects">Virtual Assistant / Office Assistant</a></li>
+          <li><a href="#projects">Social Media Marketing</a></li>
+          <li><a href="#projects">Performance Marketing</a></li>
         </ul>
       </aside>
-    </div>
-  </section>
-
-  <section id="about">
-    <div class="wrap">
-      <h2>About me</h2>
-      <div class="about">
-        <div>
-          <p>BBA student majoring in Marketing at Comilla University, looking for a Junior Marketing Executive role. I create content that helps brands connect with their audience.</p>
-          <p class="label">Skills</p>
-          <ul class="tags tech">
-            <li>Video Editing</li>
-            <li>Designing</li>
-            <li>Content Writing</li>
-            <li>Social Media Marketing</li>
-            <li>Marketing Campaign</li>
-            <li>Prompt Engineering</li>
-            <li>Excel</li>
-            <li>PowerPoint</li>
-          </ul>
-        </div>
-        <div>
-          <p class="label">Education</p>
-          <ul class="edu">
-            <li>
-              <strong>Bachelor of Business Administration</strong>
-              <span>Comilla University · Major in Marketing</span>
-              <span class="yrs">April 2026 – 2030</span>
-            </li>
-            <li>
-              <strong>Higher Secondary Certificate</strong>
-              <span>Dhaka City College · GPA 5.00</span>
-              <span class="yrs">2023 – 2024</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="experience">
-    <div class="wrap">
-      <h2>Experience</h2>
-      <p class="lead">Most recent first.</p>
-      <ol class="jobs">
-        <li class="job">
-          <p class="when">Sep 2026 – Present</p>
-          <div>
-            <h3>United Nations Youth and Students Association</h3>
-            <p class="what">Supporting events and representing the association on youth platforms.</p>
-          </div>
-        </li>
-        <li class="job">
-          <p class="when">May 2026 – Sep 2026</p>
-          <div>
-            <h3>Youth School for Social Entrepreneurs (YSSE)</h3>
-            <p class="what">Hosting programs and coordinating instructor recruitment and hiring.</p>
-          </div>
-        </li>
-        <li class="job">
-          <p class="when">April 2026 – Sep 2026</p>
-          <div>
-            <h3>Campus Lead, LinkedIn Community Bangladesh</h3>
-            <p class="what">Campus point of contact, promoting initiatives online.</p>
-          </div>
-        </li>
-        <li class="job">
-          <p class="when">Sep 2025 – Nov 2025</p>
-          <div>
-            <h3>Trainee, Flomax IT</h3>
-            <p class="what">Word, Excel and PowerPoint, plus data entry and reporting.</p>
-          </div>
-        </li>
-      </ol>
     </div>
   </section>
 
@@ -451,33 +398,43 @@ body { -webkit-font-smoothing: antialiased; }
     <div class="wrap">
       <h2>Projects</h2>
       <p class="lead">Tap a video to watch it on Google Drive.</p>
-      <div class="tiles">
+      <div class="tiles swipe">
         <a class="tile" href="https://drive.google.com/file/d/1vwNAxzZFPp4VhhXsYFcQrqaFgvCmaFmC/view?usp=drivesdk">
-          <div class="thumb"><span class="tag">Editing</span></div>
+          <div class="thumb"></div>
           <h3>Ali Abdaal Style Modern Editing</h3>
-          <p class="go">Watch on Google Drive</p>
         </a>
         <a class="tile" href="https://drive.google.com/file/d/1oEQsTYPI5lVfLahLATNcysu7k73nrjHq/view?usp=drivesdk">
-          <div class="thumb"><span class="tag">Motion graphics</span></div>
+          <div class="thumb"></div>
           <h3>Motion Graphics With Storytelling</h3>
-          <p class="go">Watch on Google Drive</p>
         </a>
         <a class="tile" href="https://drive.google.com/file/d/1qMzHLg7v01gt2X6HcrtEalxqKXXtr6Cl/view?usp=drivesdk">
-          <div class="thumb"><span class="tag">Advertising</span></div>
+          <div class="thumb"></div>
           <h3>Product Advertising</h3>
-          <p class="go">Watch on Google Drive</p>
         </a>
         <a class="tile" href="https://drive.google.com/file/d/1bkpBaSDF-bJJM5dEZ8HvOPqrWS4tDu8i/view?usp=drivesdk">
-          <div class="thumb"><span class="tag">Editing</span></div>
+          <div class="thumb"></div>
           <h3>Video Editing</h3>
-          <p class="go">Watch on Google Drive</p>
         </a>
         <a class="tile" href="https://drive.google.com/open?id=1p9ROUgIR9NKoosnDbcdkNB9YjE0-cidI&amp;usp=drive_fs">
-          <div class="thumb"><span class="tag">Storytelling</span></div>
+          <div class="thumb"></div>
           <h3>Creative Story Telling Reel</h3>
-          <p class="go">Watch on Google Drive</p>
         </a>
       </div>
+    </div>
+  </section>
+
+  <section id="journey">
+    <div class="wrap">
+      <h2>Journey</h2>
+      <p class="lead">BBA Marketing student at Comilla University, aiming for a Junior Marketing Executive role.</p>
+      <ol class="jt swipe" aria-label="Work and study, most recent first">
+        <li class="jcard exp"><p class="when">Sep 2026 – Now</p><h3>United Nations Youth &amp; Students Association</h3><p class="what">Events and youth platforms</p></li>
+        <li class="jcard exp"><p class="when">May – Sep 2026</p><h3>Youth School for Social Entrepreneurs</h3><p class="what">Programs and instructor hiring</p></li>
+        <li class="jcard exp"><p class="when">Apr – Sep 2026</p><h3>LinkedIn Community Bangladesh</h3><p class="what">Campus Lead</p></li>
+        <li class="jcard edu"><p class="when">Apr 2026 – 2030</p><h3>BBA, Comilla University</h3><p class="what">Marketing major</p></li>
+        <li class="jcard exp"><p class="when">Sep – Nov 2025</p><h3>Flomax IT</h3><p class="what">Trainee: Excel and reports</p></li>
+        <li class="jcard edu"><p class="when">2023 – 2024</p><h3>HSC, Dhaka City College</h3><p class="what">GPA 5.00</p></li>
+      </ol>
     </div>
   </section>
 
@@ -519,7 +476,7 @@ body { -webkit-font-smoothing: antialiased; }
 
 <footer>
   <div class="wrap">
-    <p>© 2026 Tanvir Ahmed · Marketing Executive</p>
+    <p>© 2026 Tanvir Ahmed</p>
   </div>
 </footer>
 
@@ -577,7 +534,7 @@ document.querySelectorAll('[data-copy]').forEach(function (btn) {
       }, 1100);
     });
   }, { threshold: 0.12 });
-  var items = document.querySelectorAll('section:not(.hero) h2, section:not(.hero) .lead, .about > div, .svc, .job, .tile, .row');
+  var items = document.querySelectorAll('section:not(.hero) h2, section:not(.hero) .lead, .jcard, .svc, .tile, .row');
   items.forEach(function (el) {
     if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return;
     var index = Array.prototype.indexOf.call(el.parentNode.children, el);
