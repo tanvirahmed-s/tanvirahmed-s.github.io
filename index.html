@@ -336,23 +336,37 @@ section:not(.hero) { padding-block: clamp(2rem, 6vw, 3.5rem); }
 .lead { margin-bottom: 1.25rem; }
 .swipe { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0; padding: .5rem 0 .25rem; list-style: none; }
 .swipe::-webkit-scrollbar { display: none; }
-.swipe > * { flex: 0 0 74%; max-width: 17rem; scroll-snap-align: start; }
-.tile h3 { font-size: 1rem; margin: 0; }
-.jcard { position: relative; padding: 1.1rem .95rem .95rem; background: var(--mist); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
-.jcard::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--blue); transform-origin: left; transition: transform .9s cubic-bezier(.2, .7, .2, 1); transition-delay: inherit; }
-.jcard.pre::before { transform: scaleX(0); }
-.jcard h3 { font-size: 1rem; margin: 0 0 .2rem; }
-.jcard .when { margin: 0 0 .25rem; font-size: .85rem; }
-.jcard .what { margin: 0; font-size: .9rem; color: var(--muted); }
-.jcard.edu { background: var(--blue); color: #ffffff; }
-.jcard.edu::before { background: var(--ink); }
-.jcard.edu .when, .jcard.edu .what { color: #dbe6fa; }
+.swipe > * { flex: 0 0 86%; max-width: 24rem; scroll-snap-align: start; }
+.tile h3 { font-size: 1.3rem; margin: 0; }
+.cv { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+#resume { padding-block: 1.25rem; }
+.cv p { margin: 0; font-weight: 500; }
+.btn.sm { min-height: 2.25rem; padding: 0 1rem; font-size: .9rem; }
 @media (min-width: 900px) {
-  .tiles { display: grid; grid-template-columns: repeat(5, 1fr); overflow: visible; }
-  .jt { display: grid; grid-template-columns: repeat(3, 1fr); overflow: visible; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 1.5rem; overflow: visible; }
   .swipe > * { max-width: none; }
 }
 
+/* Inline viewer for videos and resume */
+.modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: max(12px, env(safe-area-inset-top, 0px)) 12px; background: rgba(7, 20, 50, .88); opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s; }
+.modal.open { opacity: 1; visibility: visible; }
+.mbox { width: min(100%, 960px); transform: translateY(14px); transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.modal.open .mbox { transform: none; }
+.mbar { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: .5rem; }
+.mbar a, .mbar button { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 .9rem; font: inherit; font-weight: 700; color: #ffffff; background: none; border: 2px solid #ffffff; text-decoration: none; cursor: pointer; }
+.mbar a:hover, .mbar button:hover { background: #ffffff; color: var(--ink); }
+.mbox iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000000; }
+.tile[data-v] .thumb { background: #000000; }
+.tile[data-v] .thumb img { object-fit: contain; }
+.mbox.v { width: min(100%, 44vh); }
+.mbox.v iframe { aspect-ratio: 9 / 16; }
+.mbox.doc iframe { aspect-ratio: auto; height: 78vh; background: #ffffff; }
+
+.thumb { overflow: hidden; }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.thumb::after { position: relative; z-index: 1; width: 3.5rem; height: 3.5rem; margin: 0; border: 0; border-radius: 50%; background: #ffffff; box-shadow: 0 4px 16px rgba(0, 0, 0, .25); }
+.thumb::before { content: ""; position: absolute; z-index: 2; left: 50%; top: 50%; border-style: solid; border-width: .6rem 0 .6rem 1rem; border-color: transparent transparent transparent var(--blue); transform: translate(-30%, -50%); transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+.tile:hover .thumb::before { transform: translate(-30%, -50%) scale(1.2); }
 /* Transitions always on (removed the reduced-motion override that was switching every animation off). */
 </style>
 
@@ -361,7 +375,7 @@ section:not(.hero) { padding-block: clamp(2rem, 6vw, 3.5rem); }
     <a class="mark" href="#top" aria-label="Tanvir Ahmed, back to top">TA</a>
     <nav aria-label="Sections">
       <a href="#projects">Projects</a>
-      <a href="#journey">Journey</a>
+      <a href="#resume">Resume</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -397,44 +411,36 @@ section:not(.hero) { padding-block: clamp(2rem, 6vw, 3.5rem); }
   <section id="projects">
     <div class="wrap">
       <h2>Projects</h2>
-      <p class="lead">Tap a video to watch it on Google Drive.</p>
+      <p class="lead">Tap a video to watch it here.</p>
       <div class="tiles swipe">
-        <a class="tile" href="https://drive.google.com/file/d/1vwNAxzZFPp4VhhXsYFcQrqaFgvCmaFmC/view?usp=drivesdk">
-          <div class="thumb"></div>
-          <h3>Ali Abdaal Style Modern Editing</h3>
+        <a class="tile" href="https://youtube.com/shorts/OPTXQ10zrgQ" data-yt="OPTXQ10zrgQ" data-v="1">
+          <div class="thumb"><img src="https://i.ytimg.com/vi/OPTXQ10zrgQ/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+          <h3>Motion Graphics With Story Telling</h3>
         </a>
-        <a class="tile" href="https://drive.google.com/file/d/1oEQsTYPI5lVfLahLATNcysu7k73nrjHq/view?usp=drivesdk">
-          <div class="thumb"></div>
-          <h3>Motion Graphics With Storytelling</h3>
+        <a class="tile" href="https://youtu.be/-00g--wp5ws" data-yt="-00g--wp5ws">
+          <div class="thumb"><img src="https://i.ytimg.com/vi/-00g--wp5ws/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+          <h3>Creative Stock Footage Video</h3>
         </a>
-        <a class="tile" href="https://drive.google.com/file/d/1qMzHLg7v01gt2X6HcrtEalxqKXXtr6Cl/view?usp=drivesdk">
-          <div class="thumb"></div>
-          <h3>Product Advertising</h3>
+        <a class="tile" href="https://youtu.be/ZQ1ycDiS3iQ" data-yt="ZQ1ycDiS3iQ">
+          <div class="thumb"><img src="https://i.ytimg.com/vi/ZQ1ycDiS3iQ/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+          <h3>Ali Abdaal Style Editing</h3>
         </a>
-        <a class="tile" href="https://drive.google.com/file/d/1bkpBaSDF-bJJM5dEZ8HvOPqrWS4tDu8i/view?usp=drivesdk">
-          <div class="thumb"></div>
-          <h3>Video Editing</h3>
+        <a class="tile" href="https://youtu.be/mf_H5-E2LNo" data-yt="mf_H5-E2LNo">
+          <div class="thumb"><img src="https://i.ytimg.com/vi/mf_H5-E2LNo/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+          <h3>Cut / Transition</h3>
         </a>
-        <a class="tile" href="https://drive.google.com/open?id=1p9ROUgIR9NKoosnDbcdkNB9YjE0-cidI&amp;usp=drive_fs">
-          <div class="thumb"></div>
-          <h3>Creative Story Telling Reel</h3>
+        <a class="tile" href="https://youtu.be/hIySlNFKEeA" data-yt="hIySlNFKEeA">
+          <div class="thumb"><img src="https://i.ytimg.com/vi/hIySlNFKEeA/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+          <h3>Products Advertising</h3>
         </a>
       </div>
     </div>
   </section>
 
-  <section id="journey">
-    <div class="wrap">
-      <h2>Journey</h2>
-      <p class="lead">BBA Marketing student at Comilla University, aiming for a Junior Marketing Executive role.</p>
-      <ol class="jt swipe" aria-label="Work and study, most recent first">
-        <li class="jcard exp"><p class="when">Sep 2026 – Now</p><h3>United Nations Youth &amp; Students Association</h3><p class="what">Events and youth platforms</p></li>
-        <li class="jcard exp"><p class="when">May – Sep 2026</p><h3>Youth School for Social Entrepreneurs</h3><p class="what">Programs and instructor hiring</p></li>
-        <li class="jcard exp"><p class="when">Apr – Sep 2026</p><h3>LinkedIn Community Bangladesh</h3><p class="what">Campus Lead</p></li>
-        <li class="jcard edu"><p class="when">Apr 2026 – 2030</p><h3>BBA, Comilla University</h3><p class="what">Marketing major</p></li>
-        <li class="jcard exp"><p class="when">Sep – Nov 2025</p><h3>Flomax IT</h3><p class="what">Trainee: Excel and reports</p></li>
-        <li class="jcard edu"><p class="when">2023 – 2024</p><h3>HSC, Dhaka City College</h3><p class="what">GPA 5.00</p></li>
-      </ol>
+  <section id="resume">
+    <div class="wrap cv">
+      <p>Resume</p>
+      <a class="btn sm" href="https://drive.google.com/file/d/1fTS6scB6_0dp4Uj0snsUMtiTJje5lUVK/view?usp=drivesdk" target="_blank" rel="noopener">Open</a>
     </div>
   </section>
 
@@ -473,6 +479,13 @@ section:not(.hero) { padding-block: clamp(2rem, 6vw, 3.5rem); }
     </div>
   </section>
 </main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Preview">
+  <div class="mbox" id="mbox">
+    <div class="mbar"><a id="mdrive" href="#" target="_blank" rel="noopener">Open in Drive</a><button type="button" id="mclose">Close</button></div>
+    <iframe id="mframe" title="Preview" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  </div>
+</div>
 
 <footer>
   <div class="wrap">
@@ -534,7 +547,7 @@ document.querySelectorAll('[data-copy]').forEach(function (btn) {
       }, 1100);
     });
   }, { threshold: 0.12 });
-  var items = document.querySelectorAll('section:not(.hero) h2, section:not(.hero) .lead, .jcard, .svc, .tile, .row');
+  var items = document.querySelectorAll('section:not(.hero) h2, section:not(.hero) .lead, .svc, .tile, .row');
   items.forEach(function (el) {
     if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return;
     var index = Array.prototype.indexOf.call(el.parentNode.children, el);
@@ -545,4 +558,41 @@ document.querySelectorAll('[data-copy]').forEach(function (btn) {
 })();
 </script>
 
+<script>
+(function () {
+  var modal = document.getElementById('modal'), box = document.getElementById('mbox'),
+      frame = document.getElementById('mframe'), ext = document.getElementById('mdrive'),
+      closeBtn = document.getElementById('mclose'), last = null;
+  function open(a) {
+    var yt = a.getAttribute('data-yt'), m = a.href.match(/\/d\/([\w-]+)/);
+    if (!yt && !m) return false;
+    last = a;
+    box.classList.toggle('doc', !yt);
+    box.classList.toggle('v', !!a.getAttribute('data-v'));
+    frame.src = yt ? 'https://www.youtube-nocookie.com/embed/' + yt + '?autoplay=1&rel=0&playsinline=1'
+                   : 'https://drive.google.com/file/d/' + m[1] + '/preview';
+    ext.href = a.href;
+    ext.textContent = yt ? 'Open on YouTube' : 'Open in Drive';
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+    return true;
+  }
+  function close() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    setTimeout(function () { if (!modal.classList.contains('open')) frame.src = 'about:blank'; }, 320);
+    if (last) last.focus();
+  }
+  document.querySelectorAll('.tile, #resume a').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      if (open(a)) e.preventDefault();
+    });
+  });
+  closeBtn.addEventListener('click', close);
+  modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) close(); });
+})();
+</script>
 </html>
