@@ -343,7 +343,7 @@ section:not(.hero) { padding-block: clamp(2rem, 6vw, 3.5rem); }
 .cv p { margin: 0; font-weight: 500; }
 .btn.sm { min-height: 2.25rem; padding: 0 1rem; font-size: .9rem; }
 @media (min-width: 900px) {
-  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 1.5rem; overflow: visible; }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr 17rem; gap: 2rem 1.5rem; overflow: visible; align-items: start; }
   .swipe > * { max-width: none; }
 }
 
@@ -356,8 +356,10 @@ section:not(.hero) { padding-block: clamp(2rem, 6vw, 3.5rem); }
 .mbar a, .mbar button { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 .9rem; font: inherit; font-weight: 700; color: #ffffff; background: none; border: 2px solid #ffffff; text-decoration: none; cursor: pointer; }
 .mbar a:hover, .mbar button:hover { background: #ffffff; color: var(--ink); }
 .mbox iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000000; }
-.tile[data-v] .thumb { background: #000000; }
-.tile[data-v] .thumb img { object-fit: contain; }
+.tile[data-v] { order: 2; flex-basis: 52%; max-width: 15rem; padding: .6rem; background: var(--mist); border: 1px solid var(--line); }
+.tile[data-v] .thumb { aspect-ratio: 9 / 16; border: 0; }
+.tile[data-v] h3 { font-size: 1.1rem; }
+.swipe { align-items: start; }
 .mbox.v { width: min(100%, 44vh); }
 .mbox.v iframe { aspect-ratio: 9 / 16; }
 .mbox.doc iframe { aspect-ratio: auto; height: 78vh; background: #ffffff; }
@@ -367,6 +369,9 @@ section:not(.hero) { padding-block: clamp(2rem, 6vw, 3.5rem); }
 .thumb::after { position: relative; z-index: 1; width: 3.5rem; height: 3.5rem; margin: 0; border: 0; border-radius: 50%; background: #ffffff; box-shadow: 0 4px 16px rgba(0, 0, 0, .25); }
 .thumb::before { content: ""; position: absolute; z-index: 2; left: 50%; top: 50%; border-style: solid; border-width: .6rem 0 .6rem 1rem; border-color: transparent transparent transparent var(--blue); transform: translate(-30%, -50%); transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
 .tile:hover .thumb::before { transform: translate(-30%, -50%) scale(1.2); }
+@media (min-width: 900px) {
+  .tile[data-v] { grid-column: 3; grid-row: 1 / span 2; order: 0; max-width: none; }
+}
 /* Transitions always on (removed the reduced-motion override that was switching every animation off). */
 </style>
 
@@ -388,7 +393,7 @@ section:not(.hero) { padding-block: clamp(2rem, 6vw, 3.5rem); }
       <p class="status">Open for Marketing, Social Media, Advertising and Video Editing projects</p>
       <h1>Tanvir<br>Ahmed</h1>
       <p class="role">Marketing Executive</p>
-      <p class="lede">I make ads, edit videos and run social media for brands. Based in Cumilla, Bangladesh.</p>
+      <p class="lede">I make ads, edit videos and run social media for brands.</p>
       <div class="cta">
         <a class="btn primary" href="#projects">See my projects</a>
         <a class="btn" href="#contact">Contact me</a>
@@ -414,7 +419,7 @@ section:not(.hero) { padding-block: clamp(2rem, 6vw, 3.5rem); }
       <p class="lead">Tap a video to watch it here.</p>
       <div class="tiles swipe">
         <a class="tile" href="https://youtube.com/shorts/OPTXQ10zrgQ" data-yt="OPTXQ10zrgQ" data-v="1">
-          <div class="thumb"><img src="https://i.ytimg.com/vi/OPTXQ10zrgQ/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+          <div class="thumb"><img src="https://i.ytimg.com/vi/OPTXQ10zrgQ/sddefault.jpg" alt="" loading="lazy" onerror="this.onerror=function(){this.remove()};this.src='https://i.ytimg.com/vi/OPTXQ10zrgQ/hqdefault.jpg'"></div>
           <h3>Motion Graphics With Story Telling</h3>
         </a>
         <a class="tile" href="https://youtu.be/-00g--wp5ws" data-yt="-00g--wp5ws">
@@ -462,12 +467,6 @@ section:not(.hero) { padding-block: clamp(2rem, 6vw, 3.5rem); }
             <p class="v" id="c-phone">01612176296</p>
           </div>
           <button class="copy" type="button" data-copy="c-phone">Copy</button>
-        </div>
-        <div class="row">
-          <div>
-            <p class="k">Location</p>
-            <p class="v">Cumilla, Bangladesh</p>
-          </div>
         </div>
         <div class="row">
           <div>
