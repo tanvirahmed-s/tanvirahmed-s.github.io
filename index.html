@@ -358,8 +358,8 @@ section:not(.hero) { padding-block: clamp(2rem, 6vw, 3.5rem); }
 .mbox iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000000; }
 .tile[data-v] { order: 2; flex-basis: 52%; max-width: 15rem; }
 .tile[data-v] .thumb { aspect-ratio: 9 / 16; }
-.vf { position: absolute; top: 0; bottom: 0; left: 50%; aspect-ratio: 9 / 16; transform: translateX(-50%); overflow: hidden; }
-.vf img { inset: 0 auto auto 50%; width: auto; height: 100%; max-width: none; object-fit: fill; transform: translateX(-50%); }
+.vf { position: absolute; inset: 0; overflow: hidden; }
+.vf img { position: absolute; inset: 0 auto auto 50%; width: 237%; height: 100%; max-width: none; object-fit: cover; object-position: center; transform: translateX(-50%); }
 .swipe { align-items: start; }
 .mbox.v { width: min(100%, 44vh); }
 .mbox.v iframe { aspect-ratio: 9 / 16; }
